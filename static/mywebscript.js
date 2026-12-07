@@ -1,12 +1,23 @@
-let RunSentimentAnalysis = ()=>{
-    textToAnalyze = document.getElementById("textToAnalyze").value;
+"use strict";
 
-    let xhttp = new XMLHttpRequest();
-    xhttp.onreadystatechange = function() {
-        if (this.readyState == 4 && this.status == 200) {
-            document.getElementById("system_response").innerHTML = xhttp.responseText;
-        }
-    };
-    xhttp.open("GET", "emotionDetector?textToAnalyze"+"="+textToAnalyze, true);
-    xhttp.send();
-}
+const emotionForm = document.getElementById("emotion-form");
+const responseElement = document.getElementById("system_response");
+
+emotionForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    responseElement.hidden = false;
+    responseElement.classList.remove("error");
+    responseElement.textContent = "Analyzing...";
+
+    try {
+        const response = await fetch(emotionForm.action, {
+            method: "POST",
+            body: new FormData(emotionForm),
+        });
+        responseElement.textContent = await response.text();
+        responseElement.classList.toggle("error", !response.ok);
+    } catch (error) {
+        responseElement.textContent = `Request failed: ${error.message}`;
+        responseElement.classList.add("error");
+    }
+});

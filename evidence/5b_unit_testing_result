@@ -1,4 +1,6 @@
 Command: 'C:\Users\User\AppData\Local\Programs\Python\Python315\python.exe' -m unittest -v
+test_blank_input_returns_exact_error_message (test_emotion_detection.EmotionDetectorRouteTests.test_blank_input_returns_exact_error_message) ... ok
+test_valid_input_returns_all_scores_and_dominant_emotion (test_emotion_detection.EmotionDetectorRouteTests.test_valid_input_returns_all_scores_and_dominant_emotion) ... ok
 test_blank_text_does_not_call_api (test_emotion_detection.EmotionDetectorTests.test_blank_text_does_not_call_api) ... ok
 test_five_assignment_sentences (test_emotion_detection.EmotionDetectorTests.test_five_assignment_sentences) ... ok
 test_http_400_returns_complete_empty_result (test_emotion_detection.EmotionDetectorTests.test_http_400_returns_complete_empty_result) ... ok
@@ -6,6 +8,6 @@ test_non_400_http_errors_are_raised (test_emotion_detection.EmotionDetectorTests
 test_non_numeric_api_scores_are_rejected (test_emotion_detection.EmotionDetectorTests.test_non_numeric_api_scores_are_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.005s
+Ran 7 tests in 0.214s
 
 OK

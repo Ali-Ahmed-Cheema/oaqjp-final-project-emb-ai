@@ -6,6 +6,7 @@ from unittest.mock import Mock, patch
 import requests
 
 from EmotionDetection import emotion_detector
+from server import app
 
 
 class EmotionDetectorTests(unittest.TestCase):
@@ -87,6 +88,51 @@ class EmotionDetectorTests(unittest.TestCase):
         with patch("emotion_detection.requests.post", return_value=api_response):
             with self.assertRaisesRegex(ValueError, "non-numeric"):
                 emotion_detector("input with invalid scores")
+
+
+class EmotionDetectorRouteTests(unittest.TestCase):
+    """Verify the Flask route's formatted response and blank-input message."""
+
+    def setUp(self):
+        self.client = app.test_client()
+
+    def test_valid_input_returns_all_scores_and_dominant_emotion(self):
+        scores = {
+            "anger": 0.1,
+            "disgust": 0.2,
+            "fear": 0.3,
+            "joy": 0.4,
+            "sadness": 0.5,
+            "dominant_emotion": "sadness",
+        }
+        with patch("server.emotion_detector", return_value=scores):
+            response = self.client.post(
+                "/emotionDetector",
+                data={"textToAnalyze": "sample text"},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_data(as_text=True),
+            "For the given statement, the system response is "
+            "'anger': 0.1, 'disgust': 0.2, 'fear': 0.3, "
+            "'joy': 0.4 and 'sadness': 0.5. "
+            "The dominant emotion is sadness.",
+        )
+
+    def test_blank_input_returns_exact_error_message(self):
+        with patch("server.emotion_detector") as detector:
+            response = self.client.post(
+                "/emotionDetector",
+                data={"textToAnalyze": "  "},
+            )
+
+        detector.assert_not_called()
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            response.get_data(as_text=True),
+            "Invalid text! Please try again!",
+        )
 
 
 if __name__ == "__main__":
