@@ -1,0 +1,6 @@
+Command: 'C:\Users\User\AppData\Local\Programs\Python\Python315\python.exe' -c 'import requests; import emotion_detection as m; m.REQUEST_TIMEOUT=2
+try:
+ print(m.emotion_detector('"'"'I love this new technology.'"'"'))
+except requests.RequestException as error:
+ print('"'"'Live Watson request failed:'"'"', type(error).__name__, str(error))'
+Live Watson request failed: ConnectTimeout HTTPSConnectionPool(host='sn-watson-emotion.labs.skills.network', port=443): Max retries exceeded with url: /v1/watson.runtime.nlp.v1/NlpService/EmotionPredict (Caused by ConnectTimeoutError(<HTTPSConnection(host='sn-watson-emotion.labs.skills.network', port=443) at 0x290845f0440>, 'Connection to sn-watson-emotion.labs.skills.network timed out. (connect timeout=2)'))
